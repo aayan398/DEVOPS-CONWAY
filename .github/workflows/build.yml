@@ -1,0 +1,27 @@
+name: Build Conway
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update build machine
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get dist-upgrade -y
+          sudo apt-get install -y build-essential git
+
+      - uses: actions/checkout@v7
+
+      - name: Build Conway
+        run: |
+          make
+          test -x ./conway
+
+      - name: Upload Conway executable
+        uses: actions/upload-artifact@v7
+        with:
+          name: conway-linux
+          path: ./conway
+          if-no-files-found: error
