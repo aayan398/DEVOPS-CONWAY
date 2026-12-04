@@ -1,0 +1,33 @@
+name: Build Conway
+on: push
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update build machine 
+        run: |
+          sudo  apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get dist-upgrade -y
+          sudo apt-get innstall -ystall -y build-esssential git
+
+      - uses: actions/checkout@v7
+
+      - name: Build Conway
+        run:
+          make
+          test -x ./conway
+
+
+
+
+
+
+
+
+
+
+
+
+
