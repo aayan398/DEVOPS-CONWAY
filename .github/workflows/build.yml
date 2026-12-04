@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Build Conway
-        run:
+        run: |
           make
           test -x ./conway
 
